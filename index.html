@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار الشاورما — أطيب شاورما في الخليل | اطلب عبر واتساب</title>
+<meta name="description" content="دار الشاورما في مدينة الخليل، فلسطين. شاورما طازة، مكونات مختارة، وصوص خاص. اطلب الآن مباشرة عبر واتساب وخلي أول طلب عليك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#221712;
+    --charcoal-2:#2c1e17;
+    --cream:#f7efe2;
+    --cream-2:#f1e6d4;
+    --paper:#fffaf2;
+    --burgundy:#7f1d2b;
+    --burgundy-dark:#591420;
+    --burgundy-light:#a13246;
+    --olive:#6e6a3c;
+    --olive-dark:#54512e;
+    --gold:#c69a44;
+    --ink:#2a201a;
+    --ink-soft:#5c4e44;
+    --line:#e3d5bd;
+    --radius-s:6px;
+    --radius-m:10px;
+    --shadow-1:0 10px 30px rgba(34,23,18,0.12);
+    --shadow-2:0 18px 45px rgba(34,23,18,0.22);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{font-family:'Aref Ruqaa',serif;margin:0;line-height:1.25;color:var(--charcoal);}
+  section{position:relative;scroll-margin-top:74px;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* Keyboard accessibility: visible focus ring everywhere */
+  a:focus-visible,button:focus-visible,.menu-tab:focus-visible{
+    outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important;transition:none !important;}
+    /* these elements start at opacity:0 and rely on a keyframe's forwards
+       fill to become visible — with animations off we must force the
+       visible end-state directly, or they'd stay invisible forever. */
+    .hero-inner>*,
+    .menu-grid.active .menu-item,
+    .hero-bg{
+      opacity:1 !important;transform:none !important;
+    }
+  }
+
+  /* ---------- reveal on scroll (fade-up, used by section content) ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);will-change:transform,opacity;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- image reveal: subtle scale-down + fade, for photography ---------- */
+  .img-reveal{opacity:0;transform:scale(1.06);transition:opacity .9s ease, transform .9s ease;}
+  .img-reveal.in-view{opacity:1;transform:scale(1);}
+
+  /* stagger delays for grouped reveals (best sellers, why-us, gallery) */
+  .stagger .reveal:nth-child(1),.stagger.reveal:nth-child(1){transition-delay:0s;}
+  .stagger .reveal:nth-child(2),.stagger.reveal:nth-child(2){transition-delay:.08s;}
+  .stagger .reveal:nth-child(3),.stagger.reveal:nth-child(3){transition-delay:.16s;}
+  .stagger .reveal:nth-child(4),.stagger.reveal:nth-child(4){transition-delay:.24s;}
+  .stagger .reveal:nth-child(5),.stagger.reveal:nth-child(5){transition-delay:.32s;}
+
+  /* ---------- eyebrow / signature skewer divider ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.5px;color:var(--burgundy);
+    background:rgba(127,29,43,0.07);
+    border:1px solid rgba(127,29,43,0.18);
+    padding:6px 16px;border-radius:999px;
+    margin-bottom:14px;
+  }
+  .eyebrow svg{flex-shrink:0;}
+
+  .skewer-divider{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:0 auto 18px;width:min(220px,60%);
+  }
+  .skewer-divider .line{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .skewer-divider .bit{width:7px;height:7px;border-radius:2px;background:var(--olive);transform:rotate(45deg);}
+  .skewer-divider .bit.dark{background:var(--burgundy);}
+
+  .section-head{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px;}
+  .section-head p{color:var(--ink-soft);font-size:16px;margin:0;}
+
+  /* ================= HEADER ================= */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(34,23,18,0.9);
+    backdrop-filter:saturate(140%);
+    border-bottom:1px solid rgba(198,154,68,0.2);
+    transition:background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .site-header.scrolled{
+    background:rgba(28,19,15,0.98);
+    box-shadow:0 8px 26px rgba(0,0,0,0.28);
+    border-bottom-color:rgba(198,154,68,0.32);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;
+    transition:height .3s ease;
+  }
+  .site-header.scrolled .header-inner{height:64px;}
+  .logo{
+    font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--cream);
+    font-size:24px;display:flex;align-items:center;gap:10px;
+  }
+  .logo .mark{
+    width:34px;height:34px;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--gold),var(--burgundy),var(--olive),var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:var(--charcoal);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,0.25);
+  }
+  .main-nav{display:flex;align-items:center;gap:34px;}
+  .main-nav a{
+    color:#e9dcc6;font-size:15px;font-weight:500;
+    position:relative;padding:6px 0;
+  }
+  .main-nav a::after{
+    content:"";position:absolute;right:0;bottom:0;height:2px;width:0;
+    background:var(--gold);transition:width .25s ease;
+  }
+  .main-nav a:hover::after{width:100%;}
+  .header-cta{display:flex;align-items:center;gap:14px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:15px;
+    padding:12px 24px;min-height:44px;border-radius:8px;border:1px solid transparent;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px) scale(.98);}
+  .btn-primary{background:var(--burgundy);color:#fdf3ee;box-shadow:0 8px 20px rgba(127,29,43,0.35);}
+  .btn-primary:hover{background:var(--burgundy-dark);box-shadow:0 12px 28px rgba(127,29,43,0.5);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;border-color:rgba(247,239,226,0.35);color:var(--cream);}
+  .btn-ghost:hover{background:rgba(247,239,226,0.08);border-color:var(--gold);transform:translateY(-2px);}
+  .btn-outline-dark{background:transparent;border-color:var(--charcoal);color:var(--charcoal);}
+  .btn-outline-dark:hover{background:var(--charcoal);color:var(--cream);}
+  .btn-sm{padding:9px 16px;min-height:38px;font-size:13.5px;border-radius:7px;}
+  .btn-block{width:100%;}
+  .nav-toggle{
+    display:none;background:none;border:none;color:var(--cream);
+    font-size:24px;line-height:1;cursor:pointer;
+    width:44px;height:44px;align-items:center;justify-content:center;
+    border-radius:8px;transition:background .2s ease;
+  }
+  .nav-toggle:hover{background:rgba(247,239,226,0.08);}
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;overflow:hidden;
+    min-height:92vh;
+    display:flex;align-items:flex-end;
+    padding:150px 0 60px;
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;inset:-2% ;z-index:-2;
+    background:url('https://commons.wikimedia.org/wiki/Special:FilePath/Lebanese%20Shawarma%20(310%20High%20Street,%20Chatham,%20ME4%204NR).jpg?width=1600') center 32%/cover no-repeat;
+    transform:scale(1.08);
+    animation:heroKenBurns 9s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg, rgba(20,13,10,0.35) 0%, rgba(20,13,10,0.55) 45%, rgba(15,10,7,0.92) 100%);
+  }
+  @keyframes heroKenBurns{from{transform:scale(1.08);}to{transform:scale(1);}}
+  .hero-inner{max-width:660px;}
+  .hero-inner>*{opacity:0;transform:translateY(14px);animation:heroIn .7s ease forwards;}
+  .hero-inner>*:nth-child(1){animation-delay:.15s;}
+  .hero-inner>*:nth-child(2){animation-delay:.28s;}
+  .hero-inner>*:nth-child(3){animation-delay:.41s;}
+  .hero-inner>*:nth-child(4){animation-delay:.54s;}
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+  .hero-loc{
+    display:flex;align-items:center;gap:8px;color:var(--gold);
+    font-weight:700;font-size:14px;margin-bottom:18px;letter-spacing:.3px;
+  }
+  .hero h1{
+    font-size:clamp(36px,6.4vw,58px);color:#fdf6ec;margin-bottom:20px;
+    text-shadow:0 4px 18px rgba(0,0,0,0.35);
+  }
+  .hero p.sub{
+    color:#e9dcc9;font-size:18px;max-width:520px;margin-bottom:32px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px;}
+  .btn-lg{padding:16px 30px;font-size:16px;border-radius:9px;}
+
+  .trust-strip{
+    background:var(--charcoal-2);
+    border-top:1px solid rgba(198,154,68,0.2);
+  }
+  .trust-inner{
+    display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;
+    padding:22px 0;
+  }
+  .trust-item{
+    display:flex;align-items:center;gap:12px;color:#efe2ca;font-size:14.5px;flex:1;min-width:220px;
+  }
+  .trust-item .ic{
+    width:38px;height:38px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(198,154,68,0.14);border:1px solid rgba(198,154,68,0.4);color:var(--gold);
+  }
+  .trust-item strong{display:block;color:#fff;font-weight:700;}
+  .trust-item span{color:#c9b99b;font-size:13px;}
+
+  /* ================= BEST SELLERS ================= */
+  .bestsellers{padding:96px 0 90px;}
+  .card-grid-4{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .dish-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);
+    overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;
+    display:flex;flex-direction:column;
+  }
+  .dish-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-1);}
+  .dish-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd;}
+  .dish-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .dish-card:hover .dish-media img{transform:scale(1.06);}
+  .dish-tag{
+    position:absolute;top:12px;right:12px;background:var(--burgundy);color:#fff;
+    font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;
+  }
+  .dish-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .dish-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .dish-top h3{font-size:19px;font-weight:700;}
+  .price{font-family:'Tajawal',sans-serif;font-weight:800;color:var(--burgundy);font-size:17px;white-space:nowrap;}
+  .dish-body p{margin:0;color:var(--ink-soft);font-size:14px;flex:1;}
+  .dish-order{
+    margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-weight:700;font-size:13.5px;color:var(--burgundy);border:1px solid var(--burgundy);
+    padding:9px 0;border-radius:7px;transition:background .2s ease,color .2s ease;
+  }
+  .dish-order:hover{background:var(--burgundy);color:#fff;}
+
+  /* ================= MENU ================= */
+  .menu-section{background:var(--charcoal);padding:100px 0 96px;color:var(--cream);}
+  .menu-section .section-head h2{color:var(--cream);}
+  .menu-section .section-head p{color:#cbb99c;}
+  .menu-section .eyebrow{background:rgba(198,154,68,0.12);border-color:rgba(198,154,68,0.35);color:var(--gold);}
+
+  .menu-tabs{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:44px;
+  }
+  .menu-tab{
+    background:transparent;border:1px solid rgba(247,239,226,0.25);color:#e9dcc6;
+    padding:11px 24px;border-radius:999px;font-family:'Tajawal',sans-serif;
+    font-weight:700;font-size:14.5px;cursor:pointer;transition:all .2s ease;
+  }
+  .menu-tab:hover{border-color:var(--gold);color:#fff;}
+  .menu-tab.active{background:var(--burgundy);border-color:var(--burgundy);color:#fff;}
+
+  .menu-grid{
+    display:none;grid-template-columns:repeat(2,1fr);gap:18px 32px;
+    max-width:920px;margin:0 auto;
+  }
+  .menu-grid.active{display:grid;}
+  .menu-grid.active .menu-item{
+    opacity:0;transform:translateY(10px);
+    animation:menuItemIn .5s ease forwards;
+  }
+  .menu-grid.active .menu-item:nth-child(1){animation-delay:.04s;}
+  .menu-grid.active .menu-item:nth-child(2){animation-delay:.11s;}
+  .menu-grid.active .menu-item:nth-child(3){animation-delay:.18s;}
+  .menu-grid.active .menu-item:nth-child(4){animation-delay:.25s;}
+  @keyframes menuItemIn{to{opacity:1;transform:translateY(0);}}
+  .menu-item{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+    padding:20px 0;border-bottom:1px dashed rgba(247,239,226,0.2);
+  }
+  .menu-item-info{flex:1;min-width:0;}
+  .menu-item-info h4{font-family:'Tajawal',sans-serif;font-size:17px;font-weight:700;color:#fff;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .menu-item-info p{margin:0;color:#b9a988;font-size:13.5px;max-width:280px;}
+  .badge-mini{
+    font-size:10.5px;font-weight:700;background:var(--olive);color:#fff;
+    padding:2px 8px;border-radius:5px;letter-spacing:.3px;
+  }
+  .menu-item-right{text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+  .menu-item .price{color:var(--gold);font-size:16px;}
+  .order-mini{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;color:var(--cream);background:rgba(127,29,43,0.9);
+    padding:9px 14px;min-height:36px;border-radius:6px;white-space:nowrap;
+    transition:background .2s ease, transform .18s ease;
+  }
+  .order-mini:hover{background:var(--burgundy-light);transform:translateY(-1px);}
+  .order-mini:active{transform:translateY(0) scale(.97);}
+  .menu-note{
+    text-align:center;color:#b9a988;font-size:13.5px;margin-top:44px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+
+  /* ================= WHY US ================= */
+  .whyus{padding:100px 0 96px;}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .why-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);
+    padding:30px 24px;text-align:center;transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .why-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-1);}
+  .why-icon{
+    width:58px;height:58px;border-radius:50%;margin:0 auto 18px;
+    background:rgba(127,29,43,0.08);border:1px solid rgba(127,29,43,0.2);
+    display:flex;align-items:center;justify-content:center;color:var(--burgundy);
+  }
+  .why-card h3{font-size:19px;margin-bottom:8px;}
+  .why-card p{margin:0;color:var(--ink-soft);font-size:14px;}
+
+  /* ================= TESTIMONIALS ================= */
+  .testimonials{background:var(--cream-2);padding:96px 0;}
+  .demo-flag{
+    text-align:center;font-size:12px;color:var(--ink-soft);
+    border:1px dashed var(--line);display:inline-block;padding:5px 14px;border-radius:999px;
+    display:block;width:fit-content;margin:0 auto 40px;background:var(--paper);
+  }
+  .review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:820px;margin:0 auto;}
+  .review-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);
+    padding:26px 26px 22px;position:relative;
+  }
+  .stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:12px;}
+  .review-card p.quote{font-size:16px;color:var(--ink);margin:0 0 16px;}
+  .review-name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink-soft);}
+  .review-name .dot{width:8px;height:8px;border-radius:50%;background:var(--olive);}
+
+  /* ================= GALLERY ================= */
+  .gallery{padding:100px 0 96px;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:14px;
+  }
+  .g-item{position:relative;border-radius:var(--radius-s);overflow:hidden;}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .g-item:hover img{transform:scale(1.07);}
+  .g-item .cap{
+    position:absolute;inset:auto 0 0 0;padding:14px 14px 12px;
+    background:linear-gradient(0deg,rgba(20,13,10,0.85),transparent);
+    color:#f6ecdb;font-size:13.5px;font-weight:700;opacity:0;transition:opacity .25s ease;
+  }
+  .g-item:hover .cap{opacity:1;}
+  .g-span-2x2{grid-column:span 2;grid-row:span 2;}
+  .g-span-2x1{grid-column:span 2;grid-row:span 1;}
+  .g-span-1x2{grid-column:span 1;grid-row:span 2;}
+
+  /* ================= ABOUT ================= */
+  .about{padding:100px 0;background:var(--paper);}
+  .about-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;}
+  .about-media{position:relative;border-radius:var(--radius-m);overflow:hidden;box-shadow:var(--shadow-1);aspect-ratio:4/5;}
+  .about-media img{width:100%;height:100%;object-fit:cover;}
+  .about-badge{
+    position:absolute;bottom:18px;right:18px;background:var(--paper);
+    border:1px solid var(--line);border-radius:var(--radius-s);
+    padding:12px 18px;box-shadow:var(--shadow-1);display:flex;gap:10px;align-items:center;
+  }
+  .about-badge strong{display:block;font-size:15px;color:var(--burgundy);}
+  .about-badge span{font-size:12px;color:var(--ink-soft);}
+  .about-text h2{font-size:clamp(28px,4vw,38px);margin-bottom:20px;}
+  .about-text p{color:var(--ink-soft);font-size:16px;margin-bottom:26px;max-width:480px;}
+  .about-points{display:flex;gap:22px;flex-wrap:wrap;}
+  .about-point{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--charcoal);}
+  .about-point .ic{color:var(--olive);}
+
+  /* ================= LOCATION ================= */
+  .location{padding:100px 0;background:var(--cream-2);}
+  .loc-inner{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .info-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);
+    padding:34px;
+  }
+  .info-card h3{font-size:22px;margin-bottom:22px;}
+  .info-row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+  .info-row .ic{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;
+    background:rgba(127,29,43,0.08);border:1px solid rgba(127,29,43,0.2);
+    display:flex;align-items:center;justify-content:center;color:var(--burgundy);
+  }
+  .info-row strong{display:block;font-size:15px;margin-bottom:3px;}
+  .info-row span, .info-row div{color:var(--ink-soft);font-size:14px;}
+  .hours-table{width:100%;border-collapse:collapse;margin-top:2px;}
+  .hours-table td{padding:3px 0;font-size:14px;color:var(--ink-soft);}
+  .hours-table td:last-child{text-align:left;font-weight:700;color:var(--ink);}
+  .info-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+
+  .map-card{
+    border-radius:var(--radius-m);overflow:hidden;border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, #e9ddc4 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, #e9ddc4 0 1px, transparent 1px 42px),
+      #f2e9d6;
+    position:relative;min-height:320px;display:flex;align-items:center;justify-content:center;
+  }
+  .map-road{position:absolute;background:#e3d3ab;}
+  .map-road.h{height:22px;left:0;right:0;top:38%;}
+  .map-road.v{width:22px;top:0;bottom:0;right:28%;}
+  .map-pin{
+    position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .map-pin .pin{
+    width:52px;height:52px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    background:var(--burgundy);box-shadow:0 10px 20px rgba(0,0,0,0.25);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .map-pin .pin span{transform:rotate(45deg);color:#fff;font-size:20px;}
+  .map-pin .pin-label{
+    background:var(--charcoal);color:#fff;font-size:13px;font-weight:700;
+    padding:6px 14px;border-radius:6px;white-space:nowrap;
+  }
+  .map-tag{
+    position:absolute;top:16px;right:16px;background:var(--paper);border:1px solid var(--line);
+    font-size:12px;font-weight:700;color:var(--ink-soft);padding:6px 12px;border-radius:6px;
+  }
+
+  /* ================= FINAL CTA ================= */
+  .final-cta{
+    background:
+      linear-gradient(180deg, rgba(20,13,10,0.55), rgba(15,9,7,0.9)),
+      url('https://commons.wikimedia.org/wiki/Special:FilePath/Charcoal%20Shawarma%20-%20Cordon%20Bleu%20-%20Trivandrum%2C%20Kerala%20-%20DSC%200009.jpg?width=1600') center/cover no-repeat;
+    padding:110px 0;text-align:center;
+  }
+  .final-cta h2{color:#fdf6ec;font-size:clamp(30px,5vw,46px);margin-bottom:16px;}
+  .final-cta p{color:#e9dcc9;font-size:18px;margin-bottom:34px;}
+  .final-note{margin-top:20px;color:#cbb99c;font-size:13.5px;display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap;}
+
+  /* ================= FOOTER ================= */
+  .site-footer{background:var(--charcoal);color:#cbb99c;padding:56px 0 26px;}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(247,239,226,0.12);}
+  .footer-brand .logo{margin-bottom:10px;}
+  .footer-brand p{margin:0;color:#a9987a;font-size:14px;max-width:260px;}
+  .footer-links{display:flex;gap:60px;flex-wrap:wrap;}
+  .footer-col h4{color:#f2e6d2;font-size:14px;margin:0 0 14px;font-weight:700;}
+  .footer-col a{display:block;color:#b9a988;font-size:14px;margin-bottom:10px;transition:color .2s ease;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{padding-top:22px;text-align:center;font-size:12.5px;color:#8b7c62;}
+
+  /* ================= STICKY MOBILE WHATSAPP ================= */
+  .sticky-wa{
+    display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:200;
+  }
+  .sticky-wa .btn{
+    width:100%;padding:15px;font-size:15.5px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.35), 0 0 0 0 rgba(127,29,43,0.55);
+    animation:waPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes waPulse{
+    0%,100%{box-shadow:0 12px 30px rgba(0,0,0,0.35), 0 0 0 0 rgba(127,29,43,0.45);}
+    50%{box-shadow:0 12px 30px rgba(0,0,0,0.35), 0 0 0 8px rgba(127,29,43,0);}
+  }
+
+  /* ================= RESPONSIVE ================= */
+
+  /* ---- 1024px: nav is getting tight next to the CTA, give it room ---- */
+  @media (max-width:1100px){
+    .main-nav{gap:22px;}
+    .main-nav a{font-size:14px;}
+  }
+
+  /* ---- 980px / tablet: 2-column grids, stacked split sections ---- */
+  @media (max-width:980px){
+    .card-grid-4{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .about-inner{grid-template-columns:1fr;}
+    .about-media{max-width:420px;margin:0 auto;}
+    .loc-inner{grid-template-columns:1fr;}
+    .footer-inner{flex-direction:column;}
+    .footer-links{gap:40px;}
+  }
+
+  /* ---- 760px: mobile nav takes over, tighter section rhythm ---- */
+  @media (max-width:760px){
+    .main-nav{
+      position:fixed;inset:74px 0 0 0;background:var(--charcoal);
+      flex-direction:column;align-items:stretch;padding:26px 24px;gap:6px;
+      transform:translateY(-110%);opacity:0;transition:transform .3s ease, opacity .3s ease;
+      overflow-y:auto;
+    }
+    .main-nav.open{transform:translateY(0);opacity:1;}
+    .main-nav a{font-size:18px;padding:14px 4px;border-bottom:1px solid rgba(247,239,226,0.08);}
+    .header-cta{gap:8px;}
+    .header-cta .btn-primary{padding:9px 14px;min-height:38px;font-size:13px;}
+    .nav-toggle{display:flex;}
+    .trust-inner{flex-direction:column;padding:18px 0;gap:16px;}
+
+    section{padding-top:0;} /* individual sections below set their own, this resets any inherited default */
+    .bestsellers{padding:64px 0 60px;}
+    .menu-section{padding:64px 0 60px;}
+    .whyus{padding:64px 0 60px;}
+    .testimonials{padding:60px 0;}
+    .gallery{padding:64px 0 60px;}
+    .about{padding:64px 0;}
+    .location{padding:64px 0;}
+    .final-cta{padding:70px 0;}
+    .section-head{margin-bottom:32px;}
+
+    .card-grid-4{grid-template-columns:1fr 1fr;gap:12px;}
+    .dish-body{padding:14px 14px 16px;}
+    .dish-top h3{font-size:16.5px;}
+    .price{font-size:15px;}
+
+    .menu-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr;}
+
+    /* gallery: fewer, bigger, clearer photos on mobile instead of a cramped mosaic */
+    .gallery-grid{grid-template-columns:1fr;grid-auto-rows:auto;}
+    .g-item{aspect-ratio:4/3;}
+    .g-span-2x2,.g-span-2x1,.g-span-1x2{grid-column:span 1;grid-row:span 1;}
+    .g-item .cap{opacity:1;background:linear-gradient(0deg,rgba(20,13,10,0.78),transparent);}
+
+    .hero{padding:112px 0 36px;min-height:auto;}
+    .hero-loc{font-size:13px;}
+    .hero p.sub{font-size:16px;}
+    .hero-actions{margin-bottom:28px;}
+
+    .sticky-wa{display:block;}
+    body{padding-bottom:80px;}
+    .info-card{padding:22px;}
+    .map-card{min-height:240px;}
+
+    .about-badge{padding:10px 14px;}
+    .about-badge strong{font-size:13.5px;}
+    .about-badge span{font-size:11px;}
+  }
+
+  /* ---- 480px: menu rows stack, footer columns stack ---- */
+  @media (max-width:480px){
+    .menu-item{flex-direction:column;align-items:stretch;gap:10px;}
+    .menu-item-right{flex-direction:row;align-items:center;justify-content:space-between;width:100%;}
+    .menu-item-info p{max-width:none;}
+    .footer-links{flex-direction:column;gap:26px;}
+    .info-actions .btn{width:100%;}
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{width:100%;}
+  }
+
+  /* ---- 400px and under: smallest phones (iPhone SE class) ---- */
+  @media (max-width:400px){
+    .container{padding:0 16px;}
+    .hero h1{font-size:30px;}
+    .hero p.sub{font-size:15px;}
+    .logo{font-size:19px;}
+    .logo .mark{width:28px;height:28px;font-size:13px;}
+    .header-cta .btn-primary .btn-text{display:none;}
+    .header-cta .btn-primary{padding:0;width:38px;height:38px;min-height:38px;border-radius:50%;}
+    .card-grid-4{grid-template-columns:1fr;}
+    .section-head h2{font-size:26px;}
+    .eyebrow{font-size:12px;padding:5px 12px;}
+    .final-cta h2{font-size:27px;}
+    .final-cta p{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo"><span class="mark">ش</span>دار الشاورما</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#bestsellers">الأكثر طلبًا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#whyus">ليش نحنا</a>
+      <a href="#gallery">آراء الزبائن</a>
+      <a href="#location">تواصل معنا</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="https://wa.me/970599999999?text=مرحبا%2C%20بدي%20اطلب%20من%20دار%20الشاورما" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 20.1 12 8.1 8.1 0 0 1 12 20.1Zm4.4-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.7.8-.9 1-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5s-.6-1.5-.9-2-.5-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8s2 3 4.7 4.2a5.3 5.3 0 0 0 3.4.7 2.9 2.9 0 0 0 1.9-1.3 2.2 2.2 0 0 0 .1-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+        <span class="btn-text">اطلب عبر واتساب</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-loc">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.58 7-13A7 7 0 0 0 5 9c0 5.42 7 13 7 13Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+        مدينة الخليل، فلسطين — مفتوح اليوم
+      </div>
+      <h1>الشاورما اللي بتستاهل ترجع عشانها</h1>
+      <p class="sub">شاورما طازة، مكونات مختارة، وطعم بنحضّره زي ما بتحب.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://wa.me/970599999999?text=مرحبا%2C%20بدي%20اطلب%20من%20دار%20الشاورما" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 20.1 12 8.1 8.1 0 0 1 12 20.1Zm4.4-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.7.8-.9 1-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5s-.6-1.5-.9-2-.5-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8s2 3 4.7 4.2a5.3 5.3 0 0 0 3.4.7 2.9 2.9 0 0 0 1.9-1.3 2.2 2.2 0 0 0 .1-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+          اطلب عبر واتساب
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#menu">شوف المنيو</a>
+      </div>
+    </div>
+  </div>
+  <div class="trust-strip">
+    <div class="container trust-inner">
+      <div class="trust-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <div><strong>ساعات العمل</strong><span>السبت — الخميس: 11ص – 11م</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.58 7-13A7 7 0 0 0 5 9c0 5.42 7 13 7 13Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <div><strong>الخليل، فلسطين</strong><span>وسط مدينة الخليل</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <div><strong>شاورما طازة يوميًا</strong><span>مكونات مجهزة كل صباح</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEST SELLERS ================= -->
+<section class="bestsellers" id="bestsellers">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 8L2 15l10 5 10-5-10-5Z"/></svg>
+        الأكثر طلبًا
+      </span>
+      <h2>وجباتنا المفضّلة عند الزبائن</h2>
+      <p>اختيارات يومية بتحبها مدينة الخليل، من قلب الفحم لحد صحنك.</p>
+    </div>
+
+    <div class="card-grid-4 stagger">
+      <div class="dish-card reveal">
+        <div class="dish-media reveal img-reveal">
+          <span class="dish-tag">الأكثر مبيعًا</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shawarma%20chicken.jpg?width=800" alt="شاورما دجاج طازة" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>شاورما دجاج</h3><span class="price">25 ₪</span></div>
+          <p>شاورما دجاج طازة مع صوصنا الخاص.</p>
+          <a class="dish-order" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20دجاج" target="_blank" rel="noopener">اطلب الآن</a>
+        </div>
+      </div>
+
+      <div class="dish-card reveal">
+        <div class="dish-media reveal img-reveal">
+          <span class="dish-tag">وجبة كاملة</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lamb%20Shawarma%20Plate%20(17179708416).jpg?width=800" alt="وجبة شاورما كاملة" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>وجبة شاورما</h3><span class="price">32 ₪</span></div>
+          <p>ساندويش شاورما + بطاطا + مشروب.</p>
+          <a class="dish-order" href="https://wa.me/970599999999?text=بدي%20اطلب%20وجبة%20شاورما" target="_blank" rel="noopener">اطلب الآن</a>
+        </div>
+      </div>
+
+      <div class="dish-card reveal">
+        <div class="dish-media reveal img-reveal">
+          <span class="dish-tag">حصة دبل</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken%20%26%20Lamb%20Shawarma.jpg?width=800" alt="شاورما مضاعفة" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>شاورما مضاعفة</h3><span class="price">35 ₪</span></div>
+          <p>للي جاي جوعان — شاورما مضاعفة.</p>
+          <a class="dish-order" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20مضاعفة" target="_blank" rel="noopener">اطلب الآن</a>
+        </div>
+      </div>
+
+      <div class="dish-card reveal">
+        <div class="dish-media reveal img-reveal">
+          <span class="dish-tag">تجربة مميزة</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/French%20fries%20and%20ketchup.jpg?width=800" alt="بطاطا محملة بالشاورما" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>بطاطا محمّلة</h3><span class="price">28 ₪</span></div>
+          <p>بطاطا مقرمشة مع شاورما وصوص خاص.</p>
+          <a class="dish-order" href="https://wa.me/970599999999?text=بدي%20اطلب%20بطاطا%20محملة" target="_blank" rel="noopener">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 8L2 15l10 5 10-5-10-5Z"/></svg>
+        منيو دار الشاورما
+      </span>
+      <h2>المنيو</h2>
+      <p>تذوّق أشهى ساندويشات ووجبات الشاورما المحضّرة بأجود اللحوم البلدية وتتبيلة تراثية خاصة.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="تصنيفات المنيو">
+      <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="tab-shawarma" data-target="tab-shawarma">شاورما</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-meals" data-target="tab-meals">وجبات</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-appetizers" data-target="tab-appetizers">مقبلات</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-drinks" data-target="tab-drinks">مشروبات</button>
+    </div>
+
+    <div class="menu-grid active" id="tab-shawarma" role="tabpanel">
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>شاورما لحم بلدي سوير <span class="badge-mini">جديد</span></h4><p>لحم بلدي متبل ومشوي عالفحم مع صوصنا الخاص وخضار طازة.</p></div>
+        <div class="menu-item-right"><span class="price">22 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20لحم%20بلدي%20سوير" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>شاورما دجاج مشوي عالفحم <span class="badge-mini">مميز</span></h4><p>صدر دجاج متبل مع صلصة الثومية المحضّرة يوميًا وبطاطا خفيفة.</p></div>
+        <div class="menu-item-right"><span class="price">18 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20دجاج%20مشوي" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>شاورما لحم مشرمل</h4><p>مزيج لحم بلدي مع مشروم وجبنة موزاريلا ذائبة.</p></div>
+        <div class="menu-item-right"><span class="price">26 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20مشرمل" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>شاورما صاروخ ديل</h4><p>شاورما دجاج ولحم مع صوص حار مميز وخبز رقيق ساخن.</p></div>
+        <div class="menu-item-right"><span class="price">24 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاورما%20صاروخ%20ديل" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="tab-meals" role="tabpanel">
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>وجبة شاورما دجاج</h4><p>ساندويش شاورما دجاج + بطاطا مقرمشة + مشروب غازي.</p></div>
+        <div class="menu-item-right"><span class="price">32 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20وجبة%20شاورما%20دجاج" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>وجبة شاورما لحم</h4><p>ساندويش شاورما لحم بلدي + بطاطا + مشروب من اختيارك.</p></div>
+        <div class="menu-item-right"><span class="price">38 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20وجبة%20شاورما%20لحم" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>صحن الشاورما العربي</h4><p>صحن شاورما مشكل (دجاج ولحم) مع أرز، حمص، وسلطة بلدية.</p></div>
+        <div class="menu-item-right"><span class="price">40 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20صحن%20الشاورما%20العربي" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>وجبة العائلة</h4><p>4 ساندويشات شاورما مشكلة + بطاطا كبيرة + 4 مشروبات.</p></div>
+        <div class="menu-item-right"><span class="price">110 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20وجبة%20العائلة" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="tab-appetizers" role="tabpanel">
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>بطاطا مقرمشة بالبيت</h4><p>بطاطا طازة مقطعة يدويًا ومقلية على الطلب.</p></div>
+        <div class="menu-item-right"><span class="price">15 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20بطاطا%20مقرمشة" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>حمص بيتي بالطحينة</h4><p>حمص بلدي محضّر يوميًا بزيت زيتون وصنوبر محمّص.</p></div>
+        <div class="menu-item-right"><span class="price">12 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20حمص%20بيتي" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>متبل بالرمان</h4><p>باذنجان مشوي مهروس مع طحينة ودبس رمان بيتي.</p></div>
+        <div class="menu-item-right"><span class="price">12 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20متبل%20بالرمان" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>سلطة بلدية طازة</h4><p>خضار موسمية مقطعة طازة مع ليمون وزيت زيتون.</p></div>
+        <div class="menu-item-right"><span class="price">10 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20سلطة%20بلدية" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="tab-drinks" role="tabpanel">
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>مشروب غازي</h4><p>علبة باردة، أصناف متعددة.</p></div>
+        <div class="menu-item-right"><span class="price">5 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20مشروب%20غازي" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>عصير طازة</h4><p>يحضّر يوميًا حسب موسم الفاكهة.</p></div>
+        <div class="menu-item-right"><span class="price">10 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20عصير%20طازة" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>شاي بالنعناع</h4><p>يقدّم ساخنًا بالطريقة التقليدية.</p></div>
+        <div class="menu-item-right"><span class="price">5 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20شاي%20بالنعناع" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info"><h4>مي معدنية</h4><p>بارودة، 500 مل.</p></div>
+        <div class="menu-item-right"><span class="price">3 ₪</span><a class="order-mini" href="https://wa.me/970599999999?text=بدي%20اطلب%20مي%20معدنية" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+      </div>
+    </div>
+
+    <div class="menu-note reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6"/></svg>
+      جميع الوجبات تحضّر طازة عند تأكيد طلبك مباشرة عبر رسالة واتساب مع خيارات التوصيل السريع في الخليل.
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="whyus" id="whyus">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">سر النكهة</span>
+      <h2>ليش دار الشاورما؟</h2>
+      <p>أربع ركائز بنلتزم فيها بكل وجبة، ونؤمن إنها بتحدث فرق حقيقي بالطعم.</p>
+    </div>
+    <div class="why-grid stagger">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v6M8 4v4M16 4v4M6 10h12l-1.2 9.2A2 2 0 0 1 14.8 21H9.2a2 2 0 0 1-2-1.8L6 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>مكونات طازة</h3>
+        <p>بنحضّر مكوناتنا بشكل يومي.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 13a8 8 0 0 1 16 0v6H4v-6Z" stroke="currentColor" stroke-width="1.8"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>وجبات سخية</h3>
+        <p>وجبة بتشبعك من أولها لآخرها.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 13c1 2 2.5 3 4 3s3-1 4-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg></div>
+        <h3>صوصنا الخاص</h3>
+        <p>خلطة خاصة بطعم بيميزنا.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>خدمة سريعة</h3>
+        <p>طلبك بكون جاهز بأسرع وقت ممكن.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">آراء الزبائن</span>
+      <h2>شو قالوا عنا</h2>
+    </div>
+    <span class="demo-flag">Demo content — replace with real customer reviews</span>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"الشاورما زاكية جدًا والكمية ممتازة."</p>
+        <div class="review-name"><span class="dot"></span> محمد</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"من الأماكن اللي برجع إلها كل مرة."</p>
+        <div class="review-name"><span class="dot"></span> أحمد</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">من أجود دار الشاورما</span>
+      <h2>نبض النار وطعم الأصالة</h2>
+      <p>لقطات من مطبخنا وصالتنا تروي قصة التحضير اليومي والنكهة الطازة على الجمر في قلب الخليل.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-span-2x2 reveal img-reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charcoal%20Shawarma%20-%20Cordon%20Bleu%20-%20Trivandrum%2C%20Kerala%20-%20DSC%200009.jpg?width=1000" alt="شاورما على الفحم" loading="lazy" decoding="async">
+        <div class="cap">سيخ الشاورما على الحطب</div>
+      </div>
+      <div class="g-item g-span-2x1 reveal img-reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lebanese%20Shawarma%20(310%20High%20Street,%20Chatham,%20ME4%204NR).jpg?width=900" alt="ساندويش شاورما" loading="lazy" decoding="async">
+        <div class="cap">ساندويش شاورما طرشي</div>
+      </div>
+      <div class="g-item reveal img-reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/French%20fries%20and%20ketchup.jpg?width=700" alt="بطاطا مقرمشة" loading="lazy" decoding="async">
+        <div class="cap">بطاطا مقرمشة بالبيت</div>
+      </div>
+      <div class="g-item reveal img-reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lamb%20Shawarma%20Plate%20(17179708416).jpg?width=700" alt="صحن شاورما عربي" loading="lazy" decoding="async">
+        <div class="cap">صحن الشاورما العربي</div>
+      </div>
+      <div class="g-item g-span-2x1 reveal img-reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Interior%20of%20restaurant%203-0.jpg?width=1000" alt="أجواء صالة المطعم" loading="lazy" decoding="async">
+        <div class="cap">أجواء صالة المطعم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-media reveal img-reveal">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shawarma%20maker.JPG?width=900" alt="تحضير الشاورما في دار الشاورما">
+      <div class="about-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="color:var(--burgundy)"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>تحضير يومي طازج</strong><span>الخليل، فلسطين</span></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">قصتنا</span>
+      <h2>من مطبخنا لبيتك</h2>
+      <p>في دار الشاورما، بنؤمن إن الشاورما الصح بتبدأ من المكونات الطازة وبتنتهي بطعم يخليك ترجع مرة ثانية. عشان هيك بنحضّر أكلنا بعناية ونركز على التفاصيل اللي بتفرق.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="ic">✓</span> لحوم بلدية مختارة</div>
+        <div class="about-point"><span class="ic">✓</span> تتبيلة بيتية يومية</div>
+        <div class="about-point"><span class="ic">✓</span> شواء على الفحم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="location" id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">تعال علينا</span>
+      <h2>تعال علينا</h2>
+      <p>نستقبلكم يوميًا في قلب مدينة الخليل بشاورما طازة على الفحم.</p>
+    </div>
+    <div class="loc-inner">
+      <div class="info-card reveal">
+        <h3>معلومات الزيارة</h3>
+        <div class="info-row">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.58 7-13A7 7 0 0 0 5 9c0 5.42 7 13 7 13Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg></span>
+          <div><strong>العنوان</strong><span>مدينة الخليل، فلسطين — شارع الرئيسي</span></div>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div>
+            <strong>ساعات العمل</strong>
+            <table class="hours-table">
+              <tr><td>السبت — الخميس</td><td>11:00 ص – 11:00 م</td></tr>
+              <tr><td>الجمعة</td><td>2:00 م – 11:00 م</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 14l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 2 7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <div><strong>الهاتف والواتساب</strong><span dir="ltr">+970 59 999 9999</span></div>
+        </div>
+        <div class="info-actions">
+          <a class="btn btn-primary" href="https://wa.me/970599999999?text=مرحبا%2C%20بدي%20اطلب%20من%20دار%20الشاورما" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          <a class="btn btn-outline-dark" href="#" onclick="alert('افتح تطبيق الخرائط لديك وابحث عن دار الشاورما، الخليل');return false;">افتح في خرائط جوجل</a>
+        </div>
+      </div>
+      <div class="map-card reveal" role="img" aria-label="موقع دار الشاورما على الخريطة في الخليل، فلسطين">
+        <span class="map-tag">موقعنا في الخليل</span>
+        <div class="map-road h"></div>
+        <div class="map-road v"></div>
+        <div class="map-pin">
+          <div class="pin"><span>📍</span></div>
+          <div class="pin-label">دار الشاورما</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta">
+  <div class="container">
+    <h2 class="reveal">جوعان؟ خلّي أول طلب عليك.</h2>
+    <p class="reveal">اختار وجبتك واطلبها مباشرة عبر واتساب.</p>
+    <a class="btn btn-primary btn-lg reveal" href="https://wa.me/970599999999?text=مرحبا%2C%20بدي%20اطلب%20من%20دار%20الشاورما" target="_blank" rel="noopener" style="padding:18px 40px;font-size:17px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 20.1 12 8.1 8.1 0 0 1 12 20.1Zm4.4-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.7.8-.9 1-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5s-.6-1.5-.9-2-.5-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8s2 3 4.7 4.2a5.3 5.3 0 0 0 3.4.7 2.9 2.9 0 0 0 1.9-1.3 2.2 2.2 0 0 0 .1-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+      اطلب الآن
+    </a>
+    <div class="final-note reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      تجهيز فوري خدمة توصيل سريعة في الخليل
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="mark">ش</span>دار الشاورما</div>
+        <p>الخليل، فلسطين. شاورما طازة على الفحم بطعم بيته يخليك ترجع.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>تصفح</h4>
+          <a href="#bestsellers">الأكثر طلبًا</a>
+          <a href="#menu">المنيو</a>
+          <a href="#whyus">ليش نحنا</a>
+          <a href="#location">تواصل معنا</a>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <a href="https://wa.me/970599999999" target="_blank" rel="noopener">واتساب</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">انستغرام</a>
+          <a href="#location">الموقع على الخريطة</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Dar Al Shawarma — Demo Website</div>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE WHATSAPP ================= -->
+<div class="sticky-wa">
+  <a class="btn btn-primary" href="https://wa.me/970599999999?text=مرحبا%2C%20بدي%20اطلب%20من%20دار%20الشاورما" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 20.1 12 8.1 8.1 0 0 1 12 20.1Zm4.4-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.7.8-.9 1-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5s-.6-1.5-.9-2-.5-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8s2 3 4.7 4.2a5.3 5.3 0 0 0 3.4.7 2.9 2.9 0 0 0 1.9-1.3 2.2 2.2 0 0 0 .1-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+    اطلب عبر واتساب
+  </a>
+</div>
+
+<script>
+  // ======================================================================
+  // WHATSAPP NUMBER — change the restaurant's number in this ONE place.
+  // Every "اطلب عبر واتساب" link on the page is rewritten to use it,
+  // including the sticky mobile button, menu items, and final CTA.
+  // Format: country code + number, no plus sign, no spaces (e.g. 970599999999)
+  // ======================================================================
+  const WHATSAPP_NUMBER = '970599999999';
+
+  document.querySelectorAll('a[href*="wa.me/970599999999"]').forEach(a => {
+    a.href = a.href.replace('970599999999', WHATSAPP_NUMBER);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Header background/height shift on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menu category tabs (re-triggers the CSS stagger animation each switch,
+  // and sends focus to the newly shown panel for keyboard/screen-reader users)
+  const tabs = document.querySelectorAll('.menu-tab');
+  const grids = document.querySelectorAll('.menu-grid');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      grids.forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // Scroll reveal (fade-up sections + image reveals share the same trigger)
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+</script>
+</body>
+</html>
